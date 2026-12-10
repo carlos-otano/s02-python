@@ -23,6 +23,10 @@ def clasificar(importe):
         return "OK"
 
 
+def calcular_total(base, tipo_iva=0.21):
+    return base + base * tipo_iva
+
+
 totales_cliente = {}
 total_facturado = 0
 n_facturas = 0
@@ -52,3 +56,6 @@ print(
 
 for cliente, total in totales_cliente.items():
     print(f"{cliente}: {total:.2f} €")
+
+print(calcular_total(100))
+print(calcular_total(100, 0.10))
